@@ -1,35 +1,43 @@
-// import TableList from "./ex-even/TableList";
-// import Header from "./ex-even/Header";
-// import Footer from "./ex-even/Footer";
-// import DachedList from "./ex-even/DashedList";
-// import CardLivre from "./ex-even/CardLivre";
-// import Pagination from "./ex-even/pagination";
-// import BookEdit from "./ex-even/BookEdit";
-// import PageRecherche from "./communiction/PageRecherche";
-// import "./App.css";
-import ListLivre from "./tp/ListLivre";
-
-
+import React, { useState } from 'react';
+import MoodSelector from './MoodBoard-ex/MoodSelector';
+import MoodDisplay from './MoodBoard-ex/MoodDisplay';
+import MoodHistory from './MoodBoard-ex/MoodHistory';
+import './MoodBoard-ex/MoodBoard.css';
 
 function App() {
+  const [currentMood, setCurrentMood] = useState(null);
+  const [moodHistory, setMoodHistory] = useState([]);
+
+  const handleMoodSelect = (mood) => {
+    setCurrentMood(mood);
+    setMoodHistory(prevHistory => [...prevHistory, mood]);
+  };
+
+  const handleResetMood = () => {
+    setCurrentMood(null);
+  };
+
+  const handleClearHistory = () => {
+    setMoodHistory([]);
+  };
+
   return (
-    <div>
-      {/* <Header />
-      <DachedList />
-      <TableList />
-      <CardLivre />
-      <Pagination />
-      <BookEdit />
-
-      <Footer /> */}
-
-       <ListLivre />
-
-        {/* <PageRecherche /> */}
-
+    <div className="mood-board">
+      <h1> MoodBoard du jour🎨</h1>
+      
+      <MoodSelector onMoodSelect={handleMoodSelect} />
+      
+      <MoodDisplay 
+        currentMood={currentMood} 
+        onReset={handleResetMood}
+      />
+      
+      <MoodHistory 
+        moodHistory={moodHistory}
+        onClearHistory={handleClearHistory}
+      />
     </div>
   );
 }
 
 export default App;
-
