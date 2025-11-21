@@ -1,43 +1,43 @@
-import React, { useState } from 'react';
-import MoodSelector from './MoodBoard-ex/MoodSelector';
-import MoodDisplay from './MoodBoard-ex/MoodDisplay';
-import MoodHistory from './MoodBoard-ex/MoodHistory';
-import './MoodBoard-ex/MoodBoard.css';
+import { useState } from "react";
+import MainPage from "./tp4-Recipe/MainPage";
+import "./App.css";
+import data from "./tp4-Recipe/data";
 
-function App() {
-  const [currentMood, setCurrentMood] = useState(null);
-  const [moodHistory, setMoodHistory] = useState([]);
+export default function App() {
 
-  const handleMoodSelect = (mood) => {
-    setCurrentMood(mood);
-    setMoodHistory(prevHistory => [...prevHistory, mood]);
+  const [recipes, setRecipes] = useState(data);
+
+  const addRecipe = (recipe) => {
+    setRecipes([...recipes, recipe]);
   };
 
-  const handleResetMood = () => {
-    setCurrentMood(null);
+  const deleteRecipe = (id) => {
+    setRecipes(recipes.filter((r) => r.id !== id));
   };
 
-  const handleClearHistory = () => {
-    setMoodHistory([]);
+  const updateRecipe = (updat) => {
+    setRecipes(recipes.map((r) => (r.id === updat.id ? updat : r)));
+  };
+
+  const duplicateRecipe = (recipe) => {
+    const copy = {
+      ...recipe,
+      id: Date.now(),
+      name: recipe.name + " (copie)",
+      createdAt: new Date().toLocaleString(),
+    };
+    setRecipes([...recipes, copy]);
   };
 
   return (
-    <div className="mood-board">
-      <h1> MoodBoard du jour🎨</h1>
-      
-      <MoodSelector onMoodSelect={handleMoodSelect} />
-      
-      <MoodDisplay 
-        currentMood={currentMood} 
-        onReset={handleResetMood}
+    <>
+      <MainPage
+        recipes={recipes}
+        addRecipe={addRecipe}
+        deleteRecipe={deleteRecipe}
+        updateRecipe={updateRecipe}
+        duplicateRecipe={duplicateRecipe}
       />
-      
-      <MoodHistory 
-        moodHistory={moodHistory}
-        onClearHistory={handleClearHistory}
-      />
-    </div>
+    </>
   );
 }
-
-export default App;
